@@ -3,6 +3,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from datetime import datetime
+from sqlalchemy import text
 from database import SessionLocal, create_tables
 from models.models import (
     User, Jeweler, PaymentMethod, Category, Product, ProductImage,
@@ -22,7 +23,7 @@ def clear_database(db):
     db.query(CartItem).delete()
     db.query(Cart).delete()
     db.query(ProductImage).delete()
-    db.execute("DELETE FROM product_categories")
+    db.execute(text("DELETE FROM product_categories"))
     db.query(Product).delete()
     db.query(Category).delete()
     db.query(PaymentMethod).delete()
